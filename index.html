@@ -19,7 +19,6 @@
       --text-main: #f3f4f6;
       --text-muted: #80a396;
       --border-color: #173b2f;
-      --border-glow: #10b98133;
       --status-pending: #f59e0b;
       --status-approved: #10b981;
       --status-declined: #ef4444;
@@ -53,36 +52,15 @@
       overflow-x: hidden;
     }
 
-    /* Subtle animated emerald ambient glow */
-    body::before {
-      content: "";
-      position: fixed;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: -1;
-      animation: ambientFloat 8s ease-in-out infinite alternate;
-    }
-
-    @keyframes ambientFloat {
-      0%   { transform: translateX(-50%) translateY(0px) scale(1); opacity: 0.7; }
-      100% { transform: translateX(-46%) translateY(24px) scale(1.08); opacity: 1; }
-    }
-
     /* ========================================================
-       UPGRADED SIGN-IN OVERLAY, GLASS CARD & PASSWORD EYE ICON
+       LIGHTWEIGHT SIGN-IN OVERLAY, CARD & PASSWORD EYE ICON
        ======================================================== */
     #authOverlay, .modal-backdrop {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.14) 0%, rgba(4, 13, 10, 0.98) 65%);
-      backdrop-filter: blur(12px);
+      background: radial-gradient(circle at 50% 15%, #0a2920 0%, #040d0a 70%);
       z-index: 1000;
       display: flex;
       align-items: center;
@@ -92,17 +70,16 @@
 
     .auth-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(12, 31, 25, 0.92) 0%, rgba(7, 19, 15, 0.96) 100%);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: linear-gradient(180deg, #0c1f19 0%, #07130f 100%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: 20px;
       width: 100%;
       max-width: 440px;
       padding: clamp(24px, 5%, 36px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
       text-align: center;
       max-height: 92%;
       overflow-y: auto;
-      animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .auth-card::before {
@@ -123,27 +100,16 @@
       letter-spacing: 0.4px;
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
     .auth-logo-img {
       width: 72px;
       height: 72px;
       margin-bottom: 12px;
       object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
     }
 
     .auth-tabs {
       display: flex;
-      background: rgba(4, 13, 10, 0.65);
+      background: #040d0a;
       border: 1px solid var(--border-color);
       border-radius: 10px;
       padding: 4px;
@@ -161,13 +127,12 @@
       font-weight: 600;
       padding: 9px 12px;
       border-radius: 7px;
-      transition: all 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .auth-tab.active {
       background: linear-gradient(135deg, #0b6b50 0%, #107c5e 100%);
       color: #ffffff;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
     }
 
     .password-wrapper {
@@ -192,7 +157,7 @@
       align-items: center;
       justify-content: center;
       border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     .toggle-pwd-btn:hover {
@@ -234,7 +199,6 @@
       width: 44px;
       height: 44px;
       object-fit: contain;
-      filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.3));
     }
     .brand-title {
       font-size: 18px;
@@ -257,7 +221,7 @@
       cursor: pointer;
       padding: 8px 4px;
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: color 0.15s ease;
     }
     .nav-links a.active, .nav-links a:hover {
       color: var(--glow-green);
@@ -271,13 +235,12 @@
     }
     .tab-content.active {
       display: block;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .container {
       background: var(--card-bg);
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 10px rgba(16, 185, 129, 0.04);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       border: 1px solid var(--border-color);
       margin-bottom: 20px;
@@ -321,7 +284,6 @@
       background: rgba(239, 68, 68, 0.15);
       color: #f87171;
       border-color: var(--status-declined);
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
     }
 
     .day-preview-banner {
@@ -347,12 +309,11 @@
       border-radius: 8px;
       font-size: 14px;
       outline: none;
-      transition: all 0.3s;
+      transition: border-color 0.2s ease;
       min-height: 44px;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--glow-green);
-      box-shadow: 0 0 6px rgba(16, 185, 129, 0.25);
     }
 
     .otp-input {
@@ -370,8 +331,6 @@
     }
 
     .btn {
-      position: relative;
-      overflow: hidden;
       width: 100%;
       min-height: 48px;
       background: linear-gradient(135deg, #0b6b50 0%, #107c5e 100%);
@@ -385,44 +344,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, background 0.3s ease, box-shadow 0.3s ease, color 0.2s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.2s ease, color 0.15s ease, transform 0.1s ease;
     }
-    .btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.55s ease;
-    }
-    .btn:hover::after { left: 140%; }
     .btn:hover {
       background: var(--glow-green);
       color: #040d0a;
       font-weight: 700;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
-      transform: translateY(-1px);
     }
-    .btn:active, .btn-sm:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
+    .btn:active, .btn-sm:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     .btn-ghost {
       background: transparent;
       color: var(--text-muted);
       border: none;
-      box-shadow: none;
       margin-top: 8px;
     }
-    .btn-ghost::after { display: none; }
     .btn-ghost:hover {
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: #ffffff;
-      box-shadow: none;
-      transform: none;
     }
 
     .table-container {
@@ -435,20 +375,10 @@
     table { width: 100%; min-width: 660px; border-collapse: collapse; text-align: left; font-size: 13px; }
     th { background: var(--input-bg); color: var(--glow-green); padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 600; }
     td { padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-main); }
-    tbody tr { transition: background-color 0.2s ease; }
-    tbody tr:hover { background: rgba(16, 185, 129, 0.08); }
+    tbody tr:hover { background: rgba(16, 185, 129, 0.06); }
 
     .badge { padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; display: inline-block; white-space: nowrap; }
-    .badge-PENDING {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--status-pending);
-      border: 1px solid var(--status-pending);
-      animation: pendingPulse 2.2s ease-in-out infinite;
-    }
-    @keyframes pendingPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
-      50%      { box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.25); }
-    }
+    .badge-PENDING { background: rgba(245, 158, 11, 0.15); color: var(--status-pending); border: 1px solid var(--status-pending); }
     .badge-APPROVED { background: rgba(16, 185, 129, 0.15); color: var(--glow-green); border: 1px solid var(--glow-green); }
     .badge-DECLINED { background: rgba(239, 68, 68, 0.15); color: var(--status-declined); border: 1px solid var(--status-declined); }
     .badge-self { background: rgba(156, 163, 175, 0.15); color: var(--text-muted); border: 1px solid #4b5563; }
@@ -464,7 +394,7 @@
       font-weight: 600;
       white-space: nowrap;
       min-height: 32px;
-      transition: all 0.2s;
+      transition: opacity 0.15s ease;
     }
     .btn-approve { background: var(--glow-green); color: #000; }
     .btn-promote { background: rgba(16, 185, 129, 0.2); color: var(--glow-green); border: 1px solid var(--glow-green); }
@@ -486,7 +416,11 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .balance-pill:hover, .metric-card:hover {
+      border-color: var(--glow-green);
+      transform: translateY(-2px);
     }
     .balance-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; }
     .balance-num { font-size: 28px; font-weight: 700; color: var(--glow-green); }
@@ -506,12 +440,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .balance-pill:hover, .metric-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--glow-green);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(16, 185, 129, 0.18);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .metric-title { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
     .metric-value { font-size: 26px; font-weight: 700; color: #ffffff; }
@@ -528,11 +457,6 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 16px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .diagram-panel:hover {
-      border-color: rgba(16, 185, 129, 0.45);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
     .diagram-panel-header {
       font-size: 14px;
@@ -554,7 +478,7 @@
       margin-bottom: 14px;
       border: 1px solid var(--border-color);
     }
-    .seg-part { height: 100%; transition: width 0.4s ease; }
+    .seg-part { height: 100%; transition: width 0.3s ease; }
     .seg-pending { background-color: var(--status-pending); }
     .seg-approved { background-color: var(--glow-green); }
     .seg-declined { background-color: var(--status-declined); }
@@ -575,7 +499,7 @@
       overflow: hidden;
       border: 1px solid var(--border-color);
     }
-    .cat-progress-fill { height: 100%; background: var(--glow-green); border-radius: 4px; transition: width 0.4s ease; }
+    .cat-progress-fill { height: 100%; background: var(--glow-green); border-radius: 4px; transition: width 0.3s ease; }
 
     .recent-list-item {
       display: flex;
@@ -596,11 +520,6 @@
       border-top: 1px solid var(--border-color);
     }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-dark); }
-    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent-green); }
-
     @media (max-width: 780px) {
       .navbar { flex-direction: column; align-items: stretch; padding: 10px 14px; gap: 10px; }
       .brand-container { justify-content: center; }
@@ -618,13 +537,6 @@
       .diagram-panel-grid { grid-template-columns: 1fr; }
       table { min-width: 560px; }
       th, td { padding: 8px 10px; font-size: 12px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
     }
   </style>
 </head>
@@ -1021,8 +933,8 @@
     // ========================================================
     // SUPABASE CONFIGURATION — PASTE YOUR KEYS HERE
     // ========================================================
-    const SUPABASE_URL = 'YOUR_PROJECT_URL';
-    const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+    const SUPABASE_URL = 'https://kzxdmmovswohxnsorsdi.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_mo2dNq2pHIbHMFBVx4O91Q_1WpVZx83';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUserEmail = "";
