@@ -53,13 +53,36 @@
       overflow-x: hidden;
     }
 
+    /* Subtle animated emerald ambient glow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+      animation: ambientFloat 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientFloat {
+      0%   { transform: translateX(-50%) translateY(0px) scale(1); opacity: 0.7; }
+      100% { transform: translateX(-46%) translateY(24px) scale(1.08); opacity: 1; }
+    }
+
+    /* ========================================================
+       UPGRADED SIGN-IN OVERLAY, GLASS CARD & PASSWORD EYE ICON
+       ======================================================== */
     #authOverlay, .modal-backdrop {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background: rgba(4, 13, 10, 0.96);
-      backdrop-filter: blur(8px);
+      background: radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.14) 0%, rgba(4, 13, 10, 0.98) 65%);
+      backdrop-filter: blur(12px);
       z-index: 1000;
       display: flex;
       align-items: center;
@@ -68,16 +91,46 @@
     }
 
     .auth-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(12, 31, 25, 0.92) 0%, rgba(7, 19, 15, 0.96) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 20px;
       width: 100%;
       max-width: 440px;
-      padding: clamp(16px, 5%, 32px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 10px rgba(16, 185, 129, 0.08);
+      padding: clamp(24px, 5%, 36px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.08);
       text-align: center;
-      max-height: 90%;
+      max-height: 92%;
       overflow-y: auto;
+      animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--glow-green), transparent);
+    }
+
+    .auth-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -10px;
+      margin-bottom: 22px;
+      letter-spacing: 0.4px;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .auth-logo-img {
@@ -85,32 +138,77 @@
       height: 72px;
       margin-bottom: 12px;
       object-fit: contain;
-      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.3));
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
     }
 
     .auth-tabs {
       display: flex;
-      gap: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 10px;
+      background: rgba(4, 13, 10, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 22px;
       justify-content: center;
     }
 
     .auth-tab {
+      flex: 1;
+      text-align: center;
       cursor: pointer;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 6px 4px;
-      transition: all 0.3s;
+      padding: 9px 12px;
+      border-radius: 7px;
+      transition: all 0.25s ease;
     }
 
     .auth-tab.active {
-      color: var(--glow-green);
-      border-bottom: 2px solid var(--glow-green);
+      background: linear-gradient(135deg, #0b6b50 0%, #107c5e 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
     }
 
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      padding-right: 44px;
+    }
+
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .toggle-pwd-btn:hover {
+      color: var(--glow-green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .toggle-pwd-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    /* ========================================================
+       NAVBAR & LAYOUT
+       ======================================================== */
     .navbar {
       width: 100%;
       max-width: var(--app-max-width);
@@ -171,7 +269,10 @@
       width: 100%;
       max-width: var(--app-max-width);
     }
-    .tab-content.active { display: block; }
+    .tab-content.active {
+      display: block;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
     .container {
       background: var(--card-bg);
@@ -269,6 +370,8 @@
     }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       min-height: 48px;
       background: linear-gradient(135deg, #0b6b50 0%, #107c5e 100%);
@@ -282,15 +385,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s ease;
+      transition: transform 0.15s ease, background 0.3s ease, box-shadow 0.3s ease, color 0.2s ease;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+    .btn:hover::after { left: 140%; }
     .btn:hover {
       background: var(--glow-green);
       color: #040d0a;
       font-weight: 700;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .btn:active, .btn-sm:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
 
     .btn-ghost {
       background: transparent;
@@ -299,9 +417,12 @@
       box-shadow: none;
       margin-top: 8px;
     }
+    .btn-ghost::after { display: none; }
     .btn-ghost:hover {
       background: rgba(255,255,255,0.04);
       color: #ffffff;
+      box-shadow: none;
+      transform: none;
     }
 
     .table-container {
@@ -314,10 +435,20 @@
     table { width: 100%; min-width: 660px; border-collapse: collapse; text-align: left; font-size: 13px; }
     th { background: var(--input-bg); color: var(--glow-green); padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 600; }
     td { padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-main); }
-    tr:hover { background: rgba(16, 185, 129, 0.03); }
+    tbody tr { transition: background-color 0.2s ease; }
+    tbody tr:hover { background: rgba(16, 185, 129, 0.08); }
 
     .badge { padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; display: inline-block; white-space: nowrap; }
-    .badge-PENDING { background: rgba(245, 158, 11, 0.15); color: var(--status-pending); border: 1px solid var(--status-pending); }
+    .badge-PENDING {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--status-pending);
+      border: 1px solid var(--status-pending);
+      animation: pendingPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pendingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+      50%      { box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.25); }
+    }
     .badge-APPROVED { background: rgba(16, 185, 129, 0.15); color: var(--glow-green); border: 1px solid var(--glow-green); }
     .badge-DECLINED { background: rgba(239, 68, 68, 0.15); color: var(--status-declined); border: 1px solid var(--status-declined); }
     .badge-self { background: rgba(156, 163, 175, 0.15); color: var(--text-muted); border: 1px solid #4b5563; }
@@ -355,6 +486,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .balance-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; }
     .balance-num { font-size: 28px; font-weight: 700; color: var(--glow-green); }
@@ -374,9 +506,13 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .metric-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+    .balance-pill:hover, .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--glow-green);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(16, 185, 129, 0.18);
+    }
     .metric-title { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
     .metric-value { font-size: 26px; font-weight: 700; color: #ffffff; }
     .metric-sub { font-size: 11px; color: var(--text-muted); }
@@ -392,6 +528,11 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .diagram-panel:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
     .diagram-panel-header {
       font-size: 14px;
@@ -413,7 +554,7 @@
       margin-bottom: 14px;
       border: 1px solid var(--border-color);
     }
-    .seg-part { height: 100%; transition: width 0.3s ease; }
+    .seg-part { height: 100%; transition: width 0.4s ease; }
     .seg-pending { background-color: var(--status-pending); }
     .seg-approved { background-color: var(--glow-green); }
     .seg-declined { background-color: var(--status-declined); }
@@ -434,7 +575,7 @@
       overflow: hidden;
       border: 1px solid var(--border-color);
     }
-    .cat-progress-fill { height: 100%; background: var(--glow-green); border-radius: 4px; transition: width 0.3s ease; }
+    .cat-progress-fill { height: 100%; background: var(--glow-green); border-radius: 4px; transition: width 0.4s ease; }
 
     .recent-list-item {
       display: flex;
@@ -455,6 +596,11 @@
       border-top: 1px solid var(--border-color);
     }
 
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-green); }
+
     @media (max-width: 780px) {
       .navbar { flex-direction: column; align-items: stretch; padding: 10px 14px; gap: 10px; }
       .brand-container { justify-content: center; }
@@ -468,10 +614,17 @@
       .metrics-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .metric-value { font-size: 22px; }
       .row { grid-template-columns: 1fr; gap: 10px; }
-      .auth-card { padding: 20px 14px; }
+      .auth-card { padding: 22px 16px; }
       .diagram-panel-grid { grid-template-columns: 1fr; }
       table { min-width: 560px; }
       th, td { padding: 8px 10px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -482,12 +635,14 @@
     <div class="auth-card">
       <img src="https://lh3.googleusercontent.com/d/1yiZo2KPmls-Kt0FcGuzwV-lDr6_yNArv" class="auth-logo-img" alt="Omn1 Logo">
 
+      <h2 id="authTitle" style="margin-bottom: 14px; font-size: 21px; font-weight: 700; color: #ffffff;">Welcome to Omn1</h2>
+      <p class="auth-subtitle">Internal HR &amp; Leave Management Portal</p>
+
       <div class="auth-tabs" id="authTabsHeader">
         <span id="tabLogin" class="auth-tab active" onclick="toggleAuthMode('login')">Log In</span>
         <span id="tabRegister" class="auth-tab" onclick="toggleAuthMode('register')">Create Account</span>
       </div>
 
-      <h2 id="authTitle" style="margin-bottom: 16px; font-size: 19px; color: #ffffff;">Log In to Omn1</h2>
       <div id="authAlert" class="alert"></div>
 
       <!-- Step 1: Email & Password -->
@@ -512,14 +667,29 @@
           <label>Work Email</label>
           <input type="email" id="authEmail" placeholder="name@omn1.com" required>
         </div>
+
         <div class="form-group">
           <label>Password</label>
-          <input type="password" id="authPassword" placeholder="••••••••" required>
+          <div class="password-wrapper">
+            <input type="password" id="authPassword" placeholder="Enter your password" onkeydown="if(event.key==='Enter') handleAuthSubmit();" required>
+            <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility('authPassword', this)" aria-label="Show password" title="Show password">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
         </div>
+
         <button type="button" id="authSubmitBtn" class="btn" onclick="handleAuthSubmit()">Log In</button>
 
-        <div id="forgotPwdTrigger" style="margin-top: 14px;">
-          <a href="javascript:void(0)" onclick="openForgotPassword()" style="color: var(--text-muted); font-size: 12px; text-decoration: underline;">Forgot Password?</a>
+        <div id="forgotPwdTrigger" style="margin-top: 16px;">
+          <a href="javascript:void(0)" onclick="openForgotPassword()" style="color: var(--text-muted); font-size: 12px; text-decoration: none; border-bottom: 1px dashed var(--text-muted); padding-bottom: 2px;">Forgot your password?</a>
         </div>
       </div>
 
@@ -530,7 +700,7 @@
         </p>
         <div class="form-group">
           <label>Authenticator Code</label>
-          <input type="text" id="totpLoginInput" inputmode="numeric" maxlength="6" placeholder="123456" class="otp-input">
+          <input type="text" id="totpLoginInput" inputmode="numeric" maxlength="6" placeholder="123456" class="otp-input" onkeydown="if(event.key==='Enter') verifyMfaLogin();">
         </div>
         <button type="button" id="mfaVerifyBtn" class="btn" onclick="verifyMfaLogin()">Verify &amp; Log In</button>
         <button type="button" class="btn btn-ghost" onclick="cancelMfaLogin()">Back to Login</button>
@@ -851,10 +1021,9 @@
     // ========================================================
     // SUPABASE CONFIGURATION — PASTE YOUR KEYS HERE
     // ========================================================
-    const SUPABASE_URL = 'https://kzxdmmovswohxnsorsdi.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_mo2dNq2pHIbHMFBVx4O91Q_1WpVZx83';
-  const supabaseClient = window.supabase.createClient('https://kzxdmmovswohxnsorsdi.supabase.co','sb_publishable_mo2dNq2pHIbHMFBVx4O91Q_1WpVZx83' );
-
+    const SUPABASE_URL = 'YOUR_PROJECT_URL';
+    const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUserEmail = "";
     let currentUserName = "";
@@ -872,6 +1041,22 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+
+      const eyeOpen = btn.querySelector(".icon-eye");
+      const eyeOff = btn.querySelector(".icon-eye-off");
+      if (eyeOpen && eyeOff) {
+        eyeOpen.style.display = isHidden ? "none" : "block";
+        eyeOff.style.display = isHidden ? "block" : "none";
+      }
+      btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      btn.setAttribute("title", isHidden ? "Hide password" : "Show password");
     }
 
     // ========================================================
@@ -959,7 +1144,7 @@
       authBtn.disabled = false;
 
       if (mode === "login") {
-        document.getElementById("authTitle").innerText = "Log In to Omn1";
+        document.getElementById("authTitle").innerText = "Welcome to Omn1";
         authBtn.innerText = "Log In";
         document.getElementById("tabLogin").classList.add("active");
         document.getElementById("tabRegister").classList.remove("active");
@@ -1701,9 +1886,6 @@
       loadAdminRequests();
       loadSystemUsers();
     }
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
