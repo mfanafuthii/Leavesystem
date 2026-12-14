@@ -1,0 +1,139 @@
+/* ========================================================
+   DYNAMIC UI & MICRO-INTERACTIONS UPGRADE
+   ======================================================== */
+
+/* 1. Subtle animated emerald ambient glow in the background */
+body::before {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  animation: ambientFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes ambientFloat {
+  0%   { transform: translateX(-50%) translateY(0px) scale(1); opacity: 0.7; }
+  100% { transform: translateX(-46%) translateY(24px) scale(1.08); opacity: 1; }
+}
+
+/* 2. Smooth entrance animation when switching tabs or opening modals */
+.tab-content.active {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.auth-card {
+  animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 3. Interactive hover lift & emerald glow on cards */
+.balance-pill,
+.metric-card,
+.diagram-panel {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.balance-pill:hover,
+.metric-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--glow-green);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(16, 185, 129, 0.18);
+}
+
+.diagram-panel:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 4. Animated light sweep & tactile press on primary buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, background 0.3s ease, box-shadow 0.3s ease, color 0.2s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.btn:hover::after {
+  left: 140%;
+}
+
+.btn:hover {
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn:active,
+.btn-sm:active {
+  transform: scale(0.97);
+}
+
+/* 5. Soft pulse on PENDING badges to draw attention */
+.badge-PENDING {
+  animation: pendingPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pendingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+  50%      { box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.25); }
+}
+
+/* 6. Smooth table row hover highlight */
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* 7. Sleek dark-emerald custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
